@@ -29,6 +29,9 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
 %   RRLabel         Colourbar label                                 (default: 'RR+ (-)')
 %   Title           Plot title                                      (default: see below)
 %   Ax              Existing axes handle to draw into               (default: new figure)
+%   FailedHs/FailedTp  Hs/Tp of seastates with too little energy transfer
+%                   to drive desalination; drawn as grey 'x'        (default: none)
+%   ShowLegend      Draw the production (bubble size) legend        (default: true)
 %
 %   Output
 %   ------
@@ -59,6 +62,7 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     addParameter(p, 'Ax',             [],         @(x) isempty(x) || isa(x,'matlab.graphics.axis.Axes'));
     addParameter(p, 'FailedHs',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
     addParameter(p, 'FailedTp',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
+    addParameter(p, 'ShowLegend',     true,       @(x) islogical(x) || isnumeric(x));
     parse(p, Hs, Tp, production, rr_plus, varargin{:});
     opt = p.Results;
 
@@ -154,63 +158,10 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     %    end
     %end
 
-    % --- manual bubble size legend ---
-    % With a fixed ProductionMax the legend uses fixed reference values so it
-    % is identical across plots; otherwise it shows this dataset's min/median/max.
-    if isempty(opt.ProductionMax)
-        ref_prods = [min(production); median(production); max(production)];
-    else
-        ref_prods = prod_max .* [0.25; 0.5; 1];
-    end
-    % legend circle diameter scales with sqrt(production), like bubble area
-    ref_scale = sqrt(ref_prods ./ prod_max);
-
-    % position legend in normalised axes units (top-left)
-    lx = 0.03;   % left edge
-    ly = 0.97;   % top edge  
-    row_h = 0.09;
-
-    annotation_texts = { ...
-        sprintf('%.0f m^3/day', ref_prods(1)), ...
-        sprintf('%.0f m^3/day', ref_prods(2)), ...
-        sprintf('%.0f m^3/day', ref_prods(3))};
-
-    % legend background box (one extra row for the failed-seastate marker)
-    n_rows = 3 + has_failed;
-    annotation(fig, 'rectangle', [lx-0.01, ly-n_rows*row_h-0.03, 0.22, n_rows*row_h+0.05], ...
-        'FaceColor', 'w', 'EdgeColor', [0.8 0.8 0.8], 'LineWidth', 0.5);
-
-    % title
-    annotation(fig, 'textbox', [lx, ly-0.03, 0.2, 0.03], ...
-        'String', 'Production', 'FontSize', 8, 'FontWeight', 'bold', ...
-        'EdgeColor', 'none', 'FitBoxToText', 'off');
-
-    % one row per reference size
-    for k = 1:3
-        row_y = ly - 0.03 - k*row_h;
-        annotation(fig, 'ellipse', ...
-            [lx + 0.01, row_y + 0.01, 0.03*ref_scale(k), 0.05*ref_scale(k)], ...
-            'FaceColor', [0.6 0.6 0.6], 'EdgeColor', 'w', 'LineWidth', 0.8);
-        annotation(fig, 'textbox', [lx + 0.06, row_y, 0.15, row_h], ...
-            'String', annotation_texts{k}, 'FontSize', 8, ...
-            'VerticalAlignment', 'middle', 'EdgeColor', 'none');
-    end
-
-    if has_failed
-        row_y = ly - 0.03 - 4*row_h;
-        annotation(fig, 'textbox', [lx + 0.005, row_y, 0.05, row_h], ...
-            'String', '\times', 'FontSize', 14, 'FontWeight', 'bold', ...
-            'Color', fail_color, 'HorizontalAlignment', 'center', ...
-            'VerticalAlignment', 'middle', 'EdgeColor', 'none');
-        annotation(fig, 'textbox', [lx + 0.06, row_y, 0.15, row_h], ...
-            'String', 'Not recommended', 'FontSize', 8, ...
-            'VerticalAlignment', 'middle', 'EdgeColor', 'none');
-    end
-
     % --- labels and formatting ---
     xlabel(ax, 'Peak wave period  \itT_p\rm  (s)',          'FontSize', 10);
     ylabel(ax, 'Significant wave height  \itH_s\rm  (m)',   'FontSize', 10);
-    title(ax,  opt.Title, 'FontSize', 11);
+    %title(ax,  opt.Title, 'FontSize', 11);
     grid(ax, 'on');
     ax.GridLineStyle    = '--';
     ax.GridAlpha        = 0.4;
@@ -226,4 +177,90 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     y_pad = (max(Hs_all) - min(Hs_all)) * 0.12;
     xlim(ax, [min(Tp_all) - x_pad,       max(Tp_all) + x_pad]);
     ylim(ax, [max(0, min(Hs_all)-y_pad),  max(Hs_all) + y_pad]);
+
+    % --- manual bubble size legend ---
+    if ~opt.ShowLegend
+        return
+    end
+
+    % With a fixed ProductionMax the legend uses fixed reference values so it
+    % is identical across plots; otherwise it shows this dataset's min/median/max.
+    if isempty(opt.ProductionMax)
+        ref_prods = [min(production); median(production); max(production)];
+    else
+        ref_prods = prod_max .* [0.25; 0.5; 1];
+    end
+    % legend circle diameter scales with sqrt(production), like bubble area
+    ref_scale = sqrt(ref_prods ./ prod_max);
+
+    % Legend is laid out in points so circle sizes match the scatter bubbles
+    % exactly (scatter SizeData is area in pt^2 -> diameter = sqrt(area)).
+    % Every symbol is centred on one column, and every label is centred on
+    % its symbol's row. Anchored to the axes' upper-right corner, after
+    % labels/title/colorbar have resized the axes.
+    drawnow;
+    old_units = ax.Units;
+    ax.Units  = 'points';
+    ax_pos    = ax.Position;         % [left bottom width height] in pt
+    ax.Units  = old_units;
+
+    ref_d     = ref_scale .* sqrt(opt.MaxBubbleArea);   % circle diameters (pt)
+    x_size    = 9;                                      % matches 'x' MarkerSize
+    pad       = 6;     % inner padding of the box (pt)
+    gap       = 3;     % vertical space between rows (pt)
+    title_h   = 12;    % height of the 'Production' title row (pt)
+    text_w    = 70;    % label column width (pt)
+    text_gap  = 6;     % symbol column -> label column (pt)
+    font_sz   = 8;
+
+    sym_w     = max([ref_d; x_size]);                   % symbol column width
+    row_hs    = max(ref_d, 12);                         % one row per circle
+    labels_txt = arrayfun(@(v) sprintf('%.0f m^3/day', v), ref_prods, ...
+                          'UniformOutput', false);
+    if has_failed
+        row_hs     = [row_hs; 12];
+        labels_txt = [labels_txt; {'Not recommended'}];
+    end
+    n_rows = numel(row_hs);
+
+    box_w = pad + sym_w + text_gap + text_w + pad;
+    box_h = pad + title_h + sum(row_hs) + gap*(n_rows-1) + pad;
+    box_x = ax_pos(1) + ax_pos(3) - box_w - 4;         % 4 pt in from axes edge
+    box_y = ax_pos(2) + ax_pos(4) - box_h - 4;
+
+    annotation(fig, 'rectangle', 'Units', 'points', 'Position', [box_x, box_y, box_w, box_h], ...
+        'FaceColor', 'w', 'EdgeColor', [0.8 0.8 0.8], 'LineWidth', 0.5);
+
+    % title
+    annotation(fig, 'textbox', 'Units', 'points', 'Position', ...
+        [box_x + pad, box_y + box_h - pad - title_h, box_w - 2*pad, title_h], ...
+        'String', 'Production', 'FontSize', font_sz, 'FontWeight', 'bold', ...
+        'Margin', 0, 'VerticalAlignment', 'middle', 'EdgeColor', 'none');
+
+    sym_cx = box_x + pad + sym_w/2;                     % shared symbol centre x
+    txt_x  = box_x + pad + sym_w + text_gap;
+    row_top = box_y + box_h - pad - title_h;
+    for k = 1:n_rows
+        cy = row_top - row_hs(k)/2;                     % row centre y
+
+        if k <= numel(ref_d)
+            d = ref_d(k);
+            annotation(fig, 'ellipse', 'Units', 'points', 'Position', [sym_cx - d/2, cy - d/2, d, d], ...
+                'FaceColor', [0.6 0.6 0.6], 'EdgeColor', 'w', 'LineWidth', 0.8);
+        else
+            % draw the 'x' as two lines so it is exactly centred
+            h = x_size/2 * 0.75;
+            annotation(fig, 'line', 'Units', 'points', 'Position', [sym_cx - h, cy - h, 2*h,  2*h], ...
+                'Color', fail_color, 'LineWidth', 1.6);
+            annotation(fig, 'line', 'Units', 'points', 'Position', [sym_cx - h, cy + h, 2*h, -2*h], ...
+                'Color', fail_color, 'LineWidth', 1.6);
+        end
+
+        annotation(fig, 'textbox', 'Units', 'points', ...
+            'Position', [txt_x, cy - row_hs(k)/2, text_w, row_hs(k)], ...
+            'String', labels_txt{k}, 'FontSize', font_sz, ...
+            'Margin', 0, 'VerticalAlignment', 'middle', 'EdgeColor', 'none');
+
+        row_top = row_top - row_hs(k) - gap;
+    end
 end

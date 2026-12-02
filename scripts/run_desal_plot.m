@@ -9,10 +9,11 @@
 
 PTO_arch   = 'eru';
 resistance = '';
-membrane   = 'solution';
+membrane   = 'fixed';
 feed_x     = 36; 
 
-color_by   = 'brine';
+color_by   = 'rr';
+show_legend = false;   % production (bubble size) legend
 
 % Fixed scales so plots of different designs are directly comparable.
 % Leave [] to autoscale to this dataset.
@@ -158,6 +159,7 @@ fig = plot_desal_seastates(Hs_plot, Tp_plot, prod_plot, color_plot, ...
           'RRLabel',         color_label, ...
           'FailedHs',        Hs_failed, ...
           'FailedTp',        Tp_failed, ...
+          'ShowLegend',      show_legend, ...
           'Title',           sprintf('Wave desal performance — %s %s %s', ...
                                      PTO_arch, resistance, membrane));
 
