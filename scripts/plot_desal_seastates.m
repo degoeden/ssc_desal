@@ -57,6 +57,8 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     addParameter(p, 'Title',           'Wave-driven desalination — performance across seastates', ...
                                                   @(x) ischar(x) || isstring(x));
     addParameter(p, 'Ax',             [],         @(x) isempty(x) || isa(x,'matlab.graphics.axis.Axes'));
+    addParameter(p, 'FailedHs',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
+    addParameter(p, 'FailedTp',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
     parse(p, Hs, Tp, production, rr_plus, varargin{:});
     opt = p.Results;
 
@@ -83,6 +85,14 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
               'Hs, Tp, production and rr_plus must all be the same length.');
     end
 
+    Hs_fail = opt.FailedHs(:);
+    Tp_fail = opt.FailedTp(:);
+    if numel(Hs_fail) ~= numel(Tp_fail)
+        error('plot_desal_seastates:failedSize', ...
+              'FailedHs and FailedTp must be the same length.');
+    end
+    has_failed = ~isempty(Hs_fail);
+
     % --- bubble areas (proportional to production) ---
     if isempty(opt.ProductionMax)
         prod_max = max(production);
@@ -108,6 +118,15 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     % --- scatter plot ---
     sc = scatter(ax, Tp, Hs, area, rr_plus, 'filled', ...
         'MarkerEdgeColor', 'w', 'LineWidth', 0.8, 'MarkerFaceAlpha', 0.88);
+
+    % --- seastates with too little energy transfer (heavy backflow) ---
+    fail_color = [0.45 0.45 0.45];
+    if has_failed
+        hold(ax, 'on');
+        plot(ax, Tp_fail, Hs_fail, 'x', 'Color', fail_color, ...
+            'MarkerSize', 9, 'LineWidth', 1.6);
+        hold(ax, 'off');
+    end
 
     % --- colourmap ---
     colormap(ax, opt.Colormap);
@@ -156,8 +175,9 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
         sprintf('%.0f m^3/day', ref_prods(2)), ...
         sprintf('%.0f m^3/day', ref_prods(3))};
 
-    % legend background box
-    annotation(fig, 'rectangle', [lx-0.01, ly-3*row_h-0.03, 0.22, 3*row_h+0.05], ...
+    % legend background box (one extra row for the failed-seastate marker)
+    n_rows = 3 + has_failed;
+    annotation(fig, 'rectangle', [lx-0.01, ly-n_rows*row_h-0.03, 0.22, n_rows*row_h+0.05], ...
         'FaceColor', 'w', 'EdgeColor', [0.8 0.8 0.8], 'LineWidth', 0.5);
 
     % title
@@ -176,6 +196,17 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
             'VerticalAlignment', 'middle', 'EdgeColor', 'none');
     end
 
+    if has_failed
+        row_y = ly - 0.03 - 4*row_h;
+        annotation(fig, 'textbox', [lx + 0.005, row_y, 0.05, row_h], ...
+            'String', '\times', 'FontSize', 14, 'FontWeight', 'bold', ...
+            'Color', fail_color, 'HorizontalAlignment', 'center', ...
+            'VerticalAlignment', 'middle', 'EdgeColor', 'none');
+        annotation(fig, 'textbox', [lx + 0.06, row_y, 0.15, row_h], ...
+            'String', 'Not recommended', 'FontSize', 8, ...
+            'VerticalAlignment', 'middle', 'EdgeColor', 'none');
+    end
+
     % --- labels and formatting ---
     xlabel(ax, 'Peak wave period  \itT_p\rm  (s)',          'FontSize', 10);
     ylabel(ax, 'Significant wave height  \itH_s\rm  (m)',   'FontSize', 10);
@@ -188,8 +219,11 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     ax.Box              = 'off';
 
     % pad axes so edge bubbles are not clipped
-    x_pad = (max(Tp) - min(Tp)) * 0.08;
-    y_pad = (max(Hs) - min(Hs)) * 0.12;
-    xlim(ax, [min(Tp) - x_pad,       max(Tp) + x_pad]);
-    ylim(ax, [max(0, min(Hs)-y_pad),  max(Hs) + y_pad]);
+    % (include failed seastates so their markers aren't clipped)
+    Tp_all = [Tp; Tp_fail];
+    Hs_all = [Hs; Hs_fail];
+    x_pad = (max(Tp_all) - min(Tp_all)) * 0.08;
+    y_pad = (max(Hs_all) - min(Hs_all)) * 0.12;
+    xlim(ax, [min(Tp_all) - x_pad,       max(Tp_all) + x_pad]);
+    ylim(ax, [max(0, min(Hs_all)-y_pad),  max(Hs_all) + y_pad]);
 end

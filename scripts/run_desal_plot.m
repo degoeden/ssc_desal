@@ -16,7 +16,7 @@ color_by   = 'brine';
 
 % Fixed scales so plots of different designs are directly comparable.
 % Leave [] to autoscale to this dataset.
-prod_max   = [2230];                 % m3/day drawn at the max bubble size
+prod_max   = [2000];                 % m3/day drawn at the max bubble size
 clim_fixed = struct('rr',            [0,0.6], ...   
                     'rrplus',        [0,0.6], ...   
                     'concentration', [250,1200],...
@@ -37,6 +37,7 @@ rr_plus    = nan(1, N);   % (-)
 perm_conc  = nan(1, N);   % mg/L
 brine_conc = nan(1, N);   % g/L
 labels     = cell(1, N);
+failed     = false(1, N); % loaded, but rejected for excessive backflow
 
 for i = 1:N
     Hs = Hs_vec(i);
@@ -72,11 +73,11 @@ for i = 1:N
 
     % --- time-integrate with trapezoid rule ---
     V_in   = trapz(t_q, Q_in);         % total volume in  [m3]
-    V_perm = trapz(t_q, max(Q_perm,0));       % total permeate   [m3]
+    V_perm = trapz(t_q, Q_perm);       % total permeate   [m3]
     V_brine= trapz(t_q, Q_brine);      % total brine in [m3]
     rr(i) = V_perm / (V_perm+V_brine);
 
-    %disp((V_perm - trapz(t_q, Q_perm))/V_perm)
+    perm_loss_fraction = (trapz(t_q, max(Q_perm,0)) - V_perm)/trapz(t_q, max(Q_perm,0));
 
     % --- daily production: scale permeate volume to a 24-hour equivalent ---
     sim_duration_s     = t_q(end) - t_q(1);
@@ -88,7 +89,7 @@ for i = 1:N
     % --- permeate concentration: flow-weighted mean over the run [g/L] ---
     if strcmpi(color_by, 'concentration')
         c_perm = simout.Perm_Concentration.Data;   % g/L
-        perm_conc(i) = trapz(t_q, c_perm .* max(Q_perm, 0)) / V_perm * 1e3; % mg/L
+        perm_conc(i) = trapz(t_q, c_perm .* Q_perm) / V_perm * 1e3; % mg/L
     end
 
     if strcmpi(color_by, 'brine')
@@ -96,7 +97,10 @@ for i = 1:N
         brine_conc(i) = trapz(t_q, c_brine .* Q_brine) / V_brine; % mg/L
     end
 
-    if V_perm <= 0
+    % Too little energy transfer: heavy permeate backflow, so the PTO cant
+    % consistently drive desalination. Kept for plotting as an x.
+    if perm_loss_fraction >= 0.1
+        failed(i)     = true;
         production(i) = NaN;
         rr_plus(i)    = NaN;
         perm_conc(i)  = NaN;
@@ -106,8 +110,10 @@ for i = 1:N
     labels{i} = sprintf('SS%d', i);
 end
 
-% --- drop any seastates that failed to load ---
+% --- split seastates: valid (bubbles), failed (x markers), missing (dropped) ---
 valid      = ~isnan(production);
+Hs_failed  = Hs_vec(failed);
+Tp_failed  = Tp_vec(failed);
 Hs_plot    = Hs_vec(valid);
 Tp_plot    = Tp_vec(valid);
 prod_plot  = production(valid);
@@ -150,6 +156,8 @@ fig = plot_desal_seastates(Hs_plot, Tp_plot, prod_plot, color_plot, ...
           'Labels',          lbl_plot, ...
           'ProductionLabel', 'm^3/day', ...
           'RRLabel',         color_label, ...
+          'FailedHs',        Hs_failed, ...
+          'FailedTp',        Tp_failed, ...
           'Title',           sprintf('Wave desal performance — %s %s %s', ...
                                      PTO_arch, resistance, membrane));
 
