@@ -1,0 +1,45 @@
+\documentclass[a4paper,12pt]{elsarticle}
+\usepackage{graphicx}
+\usepackage{hologo}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{verbatim} % for comments
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{orcidlink}
+\usepackage{ifthen}
+\usepackage{makecell} 
+
+\def\scrutineers{Jack and Jill }
+\newif\ifthesis
+\thesisfalse
+
+\begin{document}
+
+\begin{frontmatter}
+
+\input{title.tex}
+
+\end{frontmatter}
+
+\input{ssc_desal.tex}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Nate DeGoede}: Conceptualization, Formal analysis, Investigation, Methodology, Software, Validation, Writing – original draft, Writing – review \& editing. \textbf{Maha Haji}: Funding acquisition, Project administration, Resources, Supervision, Writing – review \& editing.
+
+\section*{Declaration of Competing Interest}
+The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Maha Haji reports was provided by Mathworks Inc. If there are other authors, they declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Acknowledgements}
+The authors would like to thank MathWorks for providing funding support and technical support for this project. The authors would also like to thank \scrutineers for their valuable feedback on the manuscript.
+
+\bibliographystyle{elsarticle-num} 
+\bibliography{references}                
+
+\input{app.tex}
+
+\end{document}
+

@@ -1,0 +1,148 @@
+\ifthesis
+\chapter{Comparing Power Take-Off Architectures of Wave-Driven Desalination Using Custom Simscape Domain}
+\label{chpt:ssc_desal}
+\fi
+
+\section{Introduction}
+
+Access to freshwater is essential for survival, yet in 2022 roughly 2.2 billion people lacked access to safely managed drinking water services, while 3.5 billion lacked access to safely managed sanitation \cite{UNwater2025}. This lack of access represents a global crisis, which is only expected to worsen. Demand for freshwater is expected to rise 55\% by 2050 \cite{OECD2024}, while freshwater resources are also anticipated to become more scarce due to climate change \cite{nytdrought}, increased urbanization, and pollution. Climate change is being found to have a particularly strong effect on water scarcity, not only by increasing the frequency and severity of droughts, but also through the melting of glaciers and snowpacks, which are critical sources of freshwater for many traditionally freshwater rich regions \cite{UNwater2025}. Rising sea levels associated with climate change are also expected to negatively impact freshwater resources, as saltwater intrudes into freshwater aquifers, further reducing the availability of freshwater in many coastal communities \cite{IGRAC2024}.
+
+Seawater reverse osmosis (SWRO) is a promising solution to meet the growing demand for freshwater in coastal communities. As one of the most widely used desalination technologies, SWRO made up roughly 65\% of the global seawater desalination capacity in 2018 \cite{Li2018}. Despite the widespread use of SWRO, it has significant energy requirements, requiring 2-4 kWh/m$^3$ \cite{Li2018}. This energy demand is a major concern, both economically and environmentally. The high energy consumption accounts for roughly 25\%-40\% of overall cost of water \cite{blue_econ}. And if powered by fossil fuels, this process would further contribute to climate change, exacerbating water scarcity issues \cite{nytdrought}. Therefore, to ensure sustainability, SWRO must be powered by renewable energy sources. 
+
+Various renewable energy sources including including solar, wind and wave, have been proposed as potential energy sources for SWRO systems. Solar energy, representing a natural fit for many arid locations, is attractive as solar photovoltaic panels are extensively used and highly flexible renewable energy harvesters \cite{Elkadeem2024}. Wind energy is another promising renewable energy source, particularly offshore wind, which comes with the added benefit of being co-located with coastal SWRO plants \cite{GarciaRodriguez2001,Forstmeier2007,Goekcek2016}. Wave energy converters (WECs) are an intriguing solution as well. In addition to natural co-location with coastal SWRO plants, WECs and SWRO plants can leverage complementary operational characteristics~\cite{blue_econ}. WECs can directly supply the high-pressure seawater necessary for SWRO via hydraulic power take-off (PTO) systems~\cite{Davies2005}. This direct-drive approach, wave-driven desalination, has potential to be more energy efficient than other renewable energy powered SWRO systems, which would require intermediate energy conversion steps, making these systems worthy of study.
+
+Despite this promise, the modeling tools needed to evaluate wave-driven SWRO systems at a design and controls level remain underdeveloped. WECs harness power that both oscillates over individual wave cycles and varies over longer time scales as sea conditions change, this creates variability in the feed pressure provided to the desalination system in wave-driven SWRO systems. This variability can be reduced through PTO design \cite{Hopkins2014,Simmons2023} and control strategy \cite{Bacelli2009}, however, there is no way to eliminate the variability in feed conditions entirely. This variation in feed conditions impacts freshwater production, quality, and system recovery ratio \cite{Kurby2025}. Existing modeling tools like WaterTAP \cite{water-tap} and WAVE \cite{wave} only model steady-state processes, making them not ideal for modeling wave-driven SWRO processes. Furthermore, these tools are not easily integrated into broader system simulation environments, which is a significant limitation for wave-driven desalination. The WEC and SWRO subsystems are tightly coupled, the pressure and flow delivered to the membrane are direct outputs of the WEC-PTO dynamics, meaning that accurate system-level analysis requires co-simulation of both subsystems rather than treating the SWRO in isolation \cite{RE2026}.
+
+Consequentially, the SWRO models used in existing wave-driven desalination studies are limited. Many models use a linear membrane resistance coefficient fitted to a nominal feed condition from these steady-state models \cite{Yu2018,Brodersen2022,Suchithra2022,Simmons2023,RE2026}. With many of these even using a fixed osmotic pressure drop over the membrane based on assumed feed and permeate conditions \cite{Yu2018,Simmons2023,RE2026}. This demonstrates the need for SWRO modeling tools that can model dynamic desalination processes and can easily integrate with other WEC modeling tools.
+
+This paper addresses this gap, presenting an open source toolbox capable of modeling dynamic desalination systems. The toolbox exists as a Simscape library with a custom fluid domain, facilitating easy integration with WEC-Sim \cite{wecsim}. Section \ref{sec:tool} describes the tool and provides an overview of some relevant features to wave-driven desalination, diving into the governing equations and best practices. It also includes a subsection on model validation. Sections \ref{sec:ptos}, \ref{sec:results}, and \ref{sec:discussion} then demonstrate the engineering value this toolbox brings to wave-driven desalination system design through a comparison of PTO architectures using the toolbox, with Section \ref{sec:ptos} describing PTO architectures and the system modeling aside from the toolbox, Section \ref{sec:results} showcasing some simulation results, and Section \ref{sec:discussion} discussing the implications behind the results and how the toolbox was essential in properly evaluating these systems. Lastly, Section \ref{sec:conclusion} highlights some current limitations of the toolbox, limitations on the case study presented in the  paper, and some other advanced features of the toolbox not applicable to this paper's case study.
+
+\section{Simscape Toolbox Overview} \label{sec:tool}
+The toolbox takes the form of a Simscape library with component blocks and custom fluid domain. Simscape is MathWorks' modeling and simulation product that enables rapid creation of models of physical systems within the Simulink environment. Simscape models are created by linking components through physical connections, making it intuitive to use. In addition to its intuitive nature, Simscape also benefits from existing in the Simulink environment, making it easy for engineers to integrate with tools they are already using. In wave-energy this is particularly beneficial as WEC-Sim \cite{wecsim}, a widely used tool for modeling WEC dynamics, exists in Simulink making it easy to integrate Simscape PTO models with WEC-Sim WEC models. 
+
+\subsection{Custom Domain}
+The custom domain in the toolbox is built off the Simscape fluids thermal liquid domain, but adds an additional state variable $c_x$ [kg/m$^3$], which tracks the concentration of solute $x$. As a state variable, the mass flow of solute $x$ is conserved across nodes. Adding this state enables modeling physical solution separation processes, like SWRO, by having components with different resistances to the solute and solvent. An important characteristic of solutions to capture in membrane separation processes like SWRO is osmotic pressure, $\pi$. Because different fluids often leverage different equations to approximate osmotic pressure, the toolbox includes an osmotic pressure function that can easily be adjusted to a preferred osmotic pressure formulation, or you can use the default Van't Hoff formulation \cite{separationprocesses}. In the case study presented in this paper, we leverage the following formulation for seawater:
+\begin{equation}
+\pi = c_{x}\times 0.741829 + (c_{x})^2 \times 0.00111004
+\label{eq:pi}
+\end{equation}
+\noindent where $\pi$ is in bar, and $c_{x}$ is the concentration of salt in g/L \cite{Wu2025}. Alongside the new state and osmotic pressure function, the other changes to the thermal liquid domain include the addition of key parameters for describing the dynamics including: diffusivity ($D_x$ [m$^2$/s]), molar mass ($M_x$ [kg/mol]), and density ($\rho_x$ [kg/m$^3$]) of the solute. 
+
+In addition to pressure-driven convective transport, the domain captures diffusive transport of solute across port connections. The solute mass flux through a port blends diffusion and advection continuously, remaining well-posed across the full range of flow conditions including zero flow. The governing equation is:
+\begin{equation}
+    \dot{M}_x \rho = \frac{\dot{M}_x^* + \dot{M}}{2} \, c_\text{in} 
+    - \frac{\dot{M}_x^* - \dot{M}}{2} \, c_\text{out}
+    \label{eq:port}
+\end{equation}
+\begin{equation}
+    \dot{M}_x^* = \sqrt{\dot{M}^2 + 4G_x^2}, \qquad 
+    G_x = \frac{D_x \rho A}{\ell}
+    \label{eq:Mstar}
+\end{equation}
+\noindent where $\dot{M}$ [kg/s] is the solvent mass flow rate through the port, $A$ is the port cross-sectional area, $\ell$ is the diffusion length scale, and $G_x$ [kg/s] is the diffusive conductance of the port. This formulation satisfies two limiting cases exactly. In the limit of zero mass flow ($\dot{M} \to 0$), $\dot{M}_x^* \to 2G_x$, and Equation~\ref{eq:port} reduces to:
+\begin{equation}
+    \dot{M}_x = \frac{D_x A}{\ell} \Delta c
+    \label{eq:diffusion_limit}
+\end{equation}
+\noindent recovering Fickian diffusion. When the concentration gradient vanishes ($c_\text{in} = c_\text{out} = c$), it reduces to:
+\begin{equation}
+    \dot{M}_x = \dot{M} \frac{c}{\rho} = \dot{M} x
+    \label{eq:advection_limit}
+\end{equation}
+\noindent recovering pure advection. The diffusion length scale $\ell$ is treated as an independent parameter, decoupled from the port geometry, as it represents a physical length scale of the problem rather than a property of the port itself.
+
+\subsection{Membrane Model}
+Mass transfer through a membrane is governed by the following equations:
+\begin{equation}
+    \label{eq:waterflux}
+    \dot m_w = A_w A_m (\Delta P - \Delta \pi)\rho_w,
+\end{equation}
+\begin{equation}
+    \label{eq:saltflux}
+    \dot m_x = B_x A_m \Delta c_x,
+\end{equation}
+\noindent where $m_w$ [kg/s] is the flow rate of water through the membrane, $A_w$ [m$^3$/N-s] is the water permeability coefficient, $A_m$ [m$^2$] is the membrane area, $\Delta P$ [Pa] is the pressure difference across the membrane, $\Delta \pi$ [Pa] is the osmotic pressure difference across the membrane, $\rho_w$ [kg/m$^3$] is the water density (not including salt content), $m_w$ [kg/s] is the flow rate of salt through the membrane, $B_x$ is the salt transport parameter [m/s], and $\Delta c_x$ is the concentration difference across the membrane. 
+
+The membrane permeability $A_w$ and salt transport parameter $B_x$ can be specified in one of two ways. In the simplest case, both are treated as constants, which is appropriate when operating conditions remain near the conditions under which the parameters were characterized. Alternatively, both can be specified as functions of the net driving pressure, capturing the dependence of membrane permeability on operating conditions \cite{Kurby2025}. 
+
+SWRO membranes like the FilmTec$^{\text{TM}}$ SW30-4040 \cite{SW30-4040}, are spiral-wound in long tubes, that can often be over 1 m in length. As such, there is a significant difference in the concentration, and therefore the osmotic pressure at the two ends of the feed/brine side of the membrane. To address this, the membrane model in the toolbox is composed of $N$ unit membrane elements in series, as shown in Figure \ref{fig:membrane_schematic}. Each membrane unit consists of two pipe elements, modeling the volume of fluid and pressure drops across the element, linked with a membrane mass transport element, facilitating mass transport between the two pipes according to governing equations, equation \ref{eq:waterflux} and equation \ref{eq:saltflux}.
+\begin{figure}[b]
+\centering
+\includegraphics[width=\linewidth]{../figs/membrane_schematic.pdf}
+\captionof{figure}{Schematic of membrane component showing how unit membranes link together.}
+\label{fig:membrane_schematic}
+\end{figure}
+
+An important dynamic in SWRO is polarization. Polarization occurs in SWRO because as water is pushed through the membrane, much of the salt carried by the water on the feed side is deposited near the membrane surface. It takes time for this salt to diffuse back into the bulk, so the effective concentration seen by the membrane is significantly higher than the bulk concentration in the feed. One approach to capturing this effect is to place a small supplementary volume between the bulk pipe element and the membrane, allowing the elevated near-wall concentration to emerge from the port diffusion dynamics. The challenge with this approach is it is hard to assign good values for the port length and volume of this supplementary volume. An alternative approach is to apply a concentration polarization factor, CPF, to the feed side concentration \cite{Baker2012}:
+\begin{equation}
+    \text{CPF} = exp\left( \frac{\dot m_w}{A_m\rho_wk} \right)
+    \label{eq:cpf}
+\end{equation}
+\noindent where $k$ [m/s] is the mass transfer coefficient described by:
+\begin{equation}
+    k = \frac{Sh \, D_x}{d_h}
+    \label{eq:k}
+\end{equation}
+\noindent where $d_h$ [m] is the hydraulic diameter of the feed channel and $Sh$ is the Sherwood number, computed from the empirical correlation \cite{Koutsou2009}:
+\begin{equation}
+    Sh = 0.14 \, Re^{0.64} \, Sc^{0.42}
+    \label{eq:sherwood}
+\end{equation}
+\begin{equation}
+    Re = \frac{v_\text{feed} \, d_h}{\nu}, \qquad Sc = \frac{\nu}{D_x}
+    \label{eq:re_sc}
+\end{equation}
+\noindent where $v_\text{feed}$ is the mean flow velocity in the feed channel and $\nu$ is the kinematic viscosity of the feed solution.
+
+\subsection{Validation}
+To validate the membrane model, we replicate the experimental results produced by Sitterley et al. (2025) \cite{Kurby2025}, leveraging the net driving pressure dependent permeability and transport parameters for the SW30-4040 membrane reported in their study. Table \ref{tab:validation} displays the experimental results next to the toolbox results, matching the experiment, all simulations utilize a feedwater salt concentration of 36 g/L.
+\begin{table}
+    \centering
+    \caption{}
+    \small
+    \label{tab:validation}
+    \begin{tabular}{cccccc}
+    \hline
+    \thead{Experiment \cite{Kurby2025}\\or Simulation} &
+    \thead{Feed Pressure\\{[psi]}} & 
+    \thead{Flux [LMH]} & 
+    %\thead{Experimental\\Recovery Ratio [-]\cite{Kurby2025}} & 
+    \thead{Recovery\\Ratio [-]} & 
+    \thead{Permeate Salt\\Concentration [mg/L]}\\
+    \hline
+    Experiment & 500 & 4.7 ± 0.5 & 3.0 ± 0.4 & 770 \\
+    Simulation & 500 & 5.4 &  & \\
+    Experiment & 700 &  ±  &  ±  &  \\
+    Simulation & 700 &  &  & \\
+    Experiment & 900 &  ±  &  ±  &  \\
+    Simulation & 900 &  &  & \\
+    \hline
+    \end{tabular}
+\end{table}
+
+
+\section{System Modeling} \label{sec:ptos}
+quick refresher on WEC-PTO coupling
+
+\subsection{Hydrodynamics}
+Talk about WEC-Sim and irregular waves
+
+\subsection{Power Take-Off Models}
+Discuss the what, why, and how for each PTO.
+Basic, basic with high resistance, BRO, ERU.
+Centered around what to do with energy contained in Brine: basic = nothing, high resistance = reduce, BRO = recycle, ERU = use to pressurize more feed
+
+\section{Results} \label{sec:results}
+time series results (mostly just to "show off")
+bubble plots
+bubble plots - not using domain functionality (they look different, this is good)
+
+\section{Discussion} \label{sec:discussion}
+explain how plots could inform design decision and why results show what they do
+point out different conclusions shown when not using domain functionality
+discuss potential applications of time series results????
+
+\section{Conclusion} \label{sec:conclusion}
+Limitations on study, room for optimization within each architecture
+Limitations of model - speed, chemical reactions, mixing
+Discuss other advanced features, multiple solutes, scaling/fouling and cleaning modeling, mineral extraction via ion sieve

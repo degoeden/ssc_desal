@@ -1,0 +1,189 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{UNwater2025}
+UNESCO, \href{https://www.unesco.org/reports/wwdr/en/2025}{2025 united nations
+  world water development report}, Online (2025).
+\newline\urlprefix\url{https://www.unesco.org/reports/wwdr/en/2025}
+
+\bibitem{OECD2024}
+{Organisation for Economic Co-operation and Development},
+  \href{https://www.oecd.org/en/topics/water-governance.html}{Water
+  governance}, Online (2024).
+\newline\urlprefix\url{https://www.oecd.org/en/topics/water-governance.html}
+
+\bibitem{nytdrought}
+J.~Gillis,
+  \href{http://web-static-aws.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/California-droughts/California
+  Drought Is Made Worse by Global Warming, Scientists Say - The New York
+  Times.pdf}{California drought is made worseby global warming, scientists
+  say}, New York Times (Aug. 2015).
+\newline\urlprefix\url{http://web-static-aws.seas.harvard.edu/climate/eli/Courses/global-change-debates/Sources/California-droughts/California
+  Drought Is Made Worse by Global Warming, Scientists Say - The New York
+  Times.pdf}
+
+\bibitem{IGRAC2024}
+{International Groundwater Resources Assessment Centre}, Groundwater and
+  climate change: Small island developing states (sids), Tech. rep., United
+  Nations Educational, Scientific, and Cultural Organization (2024).
+
+\bibitem{Li2018}
+Z.~Li, A.~Siddiqi, L.~D. Anadon, V.~Narayanamurti, Towards sustainability in
+  water-energy nexus: Ocean energy for seawater desalination, Renewable and
+  Sustainable Energy Reviews 82 (2018) 3833--3847.
+\newblock \href {https://doi.org/10.1016/j.rser.2017.10.087}
+  {\path{doi:10.1016/j.rser.2017.10.087}}.
+
+\bibitem{blue_econ}
+{U.S. Department of Energy}, Powering the blue economy: Exploring opportunities
+  for marine renewable energy in maritime markets (4 2019).
+
+\bibitem{Elkadeem2024}
+M.~R. Elkadeem, K.~M. Kotb, S.~W. Sharshir, M.~A. Hamada, A.~E. Kabeel, I.~K.
+  Gabr, M.~A. Hassan, M.~Y. Worku, M.~A. Abido, Z.~Ullah, H.~M. Hasanien, F.~F.
+  Selim, Optimize and analyze a large-scale grid-tied solar pv-powered swro
+  system for sustainable water-energy nexus, Desalination 579 (2024) 117440.
+\newblock \href {https://doi.org/10.1016/j.desal.2024.117440}
+  {\path{doi:10.1016/j.desal.2024.117440}}.
+
+\bibitem{GarciaRodriguez2001}
+L.~Garcia-Rodriguez, V.~Romero-Ternero, C.~Gomez-Camacho, Economic analysis of
+  wind-powered desalination, Desalination 137 (2001) 259--265.
+\newblock \href {https://doi.org/https://doi.org/10.1016/S0011-9164(01)00235-1}
+  {\path{doi:https://doi.org/10.1016/S0011-9164(01)00235-1}}.
+
+\bibitem{Forstmeier2007}
+M.~Forstmeier, F.~Mannerheim, F.~D’Amato, M.~Shah, Y.~Liu, M.~Baldea,
+  A.~Stella, Feasibility study on wind-powered desalination, Desalination
+  203~(1–3) (2007) 463--470.
+\newblock \href {https://doi.org/10.1016/j.desal.2006.05.009}
+  {\path{doi:10.1016/j.desal.2006.05.009}}.
+
+\bibitem{Goekcek2016}
+M.~Gökçek, O.~B. Gökçek, Technical and economic evaluation of freshwater
+  production from a wind-powered small-scale seawater reverse osmosis system
+  (wp-swro), Desalination 381~(site.) (2016) 47--57.
+\newblock \href {https://doi.org/10.1016/j.desal.2015.12.004}
+  {\path{doi:10.1016/j.desal.2015.12.004}}.
+
+\bibitem{Davies2005}
+P.~Davies, Wave-powered desalination: resource assessment and review of
+  technology, Desalination 186~(1–3) (2005) 97--109.
+\newblock \href {https://doi.org/10.1016/j.desal.2005.03.093}
+  {\path{doi:10.1016/j.desal.2005.03.093}}.
+
+\bibitem{Hopkins2014}
+B.~J. Hopkins, N.~Padhye, A.~Greenlee, J.~Torres, L.~Thomas, D.~M. Ljubicic,
+  M.~P. Kassner, A.~H. Slocum, Damping pressure pulsations in a wave-powered
+  desalination system, Journal of Energy Resources Technology 136~(2) (Apr.
+  2014).
+\newblock \href {https://doi.org/10.1115/1.4026635}
+  {\path{doi:10.1115/1.4026635}}.
+
+\bibitem{Simmons2023}
+J.~W. Simmons, J.~D. Van~de Ven,
+  \href{https://www.mdpi.com/1996-1073/16/21/7381}{A comparison of power
+  take-off architectures for wave-powered reverse osmosis desalination of
+  seawater with co-production of electricity}, Energies 16~(21) (2023).
+\newblock \href {https://doi.org/10.3390/en16217381}
+  {\path{doi:10.3390/en16217381}}.
+\newline\urlprefix\url{https://www.mdpi.com/1996-1073/16/21/7381}
+
+\bibitem{Bacelli2009}
+G.~Bacelli, J.-C. Gilloteaux, J.~Ringwood, A predictive controller for a
+  heaving buoy producing potable water, in: European Control Conference, 2009.
+
+\bibitem{Kurby2025}
+K.~A. Sitterley, Z.~Binger, D.~S. Jenne, Comparing constant and transient
+  membrane transport parameters for use in wave desalination models, in:
+  International Conference on Ocean, Offshore and Arctic Engineering, 2025.
+\newblock \href {https://doi.org/.org/10.3390/membranes15080243}
+  {\path{doi:.org/10.3390/membranes15080243}}.
+
+\bibitem{water-tap}
+A.~Atia, M.~Holly, B.~Knueven, C.~Wang, O.~Amusat, H.~Barber, K.~Beattie,
+  X.~Bi, L.~Bianchi, Z.~Binger, A.~V. Dudchenko, A.~Garciadiego, D.~Gunter,
+  A.~Lee, K.~Panda, M.~Pesce, S.~Sakhai, E.~Shamlou, K.~A. Sitterley,
+  P.~Vecchiarelli, S.~Allu, M.~Hardikar, C.~Tucker, T.~Bartholomew, {WaterTAP
+  1.0 Release} (Aug. 2024).
+\newblock \href {https://doi.org/10.18141/2528074}
+  {\path{doi:10.18141/2528074}}.
+
+\bibitem{wave}
+DuPont, Wave design software.
+
+\bibitem{RE2026}
+N.~DeGoede, M.~N. Haji, Multidisciplinary design optimization for wave-driven
+  desalination systems, Renewable Energy 276 (2026).
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.renene.2026.126339}
+  {\path{doi:https://doi.org/10.1016/j.renene.2026.126339}}.
+
+\bibitem{Yu2018}
+Y.-H. Yu, D.~Jenne, Numerical modeling and dynamic analysis of a wave-powered
+  reverse-osmosis system, Journal of Marine Science and Engineering 6~(4)
+  (2018) 132.
+\newblock \href {https://doi.org/10.3390/jmse6040132}
+  {\path{doi:10.3390/jmse6040132}}.
+
+\bibitem{Brodersen2022}
+K.~M. Brodersen, E.~A. Bywater, A.~M. Lanter, H.~H. Schennum, K.~N. Furia,
+  M.~K. Sheth, N.~S. Kiefer, B.~K. Cafferty, A.~K. Rao, J.~M. Garcia, D.~M.
+  Warsinger, Direct-drive ocean wave-powered batch reverse osmosis,
+  Desalination 523 (2022) 115393.
+\newblock \href {https://doi.org/10.1016/j.desal.2021.115393}
+  {\path{doi:10.1016/j.desal.2021.115393}}.
+
+\bibitem{Suchithra2022}
+R.~Suchithra, T.~K. Das, K.~Rajagopalan, A.~Chaudhuri, N.~Ulm, M.~Prabu,
+  A.~Samad, P.~Cross, Numerical modelling and design of a small-scale
+  wave-powered desalination system, Ocean Engineering 256 (2022) 111419.
+\newblock \href {https://doi.org/10.1016/j.oceaneng.2022.111419}
+  {\path{doi:10.1016/j.oceaneng.2022.111419}}.
+
+\bibitem{wecsim}
+\href{https://wec-sim.github.io/WEC-Sim/master/index.html}{Wec-sim (wave energy
+  converter simulator)}.
+\newline\urlprefix\url{https://wec-sim.github.io/WEC-Sim/master/index.html}
+
+\bibitem{separationprocesses}
+J.~D. Seader, E.~J. Henley, D.~K. Roper, SEPARATION PROCESS PRINCIPLES:
+  Chemical and Biochemical Operations, 3rd Edition, Wiley, 2011.
+
+\bibitem{Wu2025}
+J.~Wu, J.~He, J.~A. Quezada-Renteria, M.~Xiao, J.~Le, K.~Au, K.~Guo, N.~Ye,
+  T.~Toma, M.~Elimelech, Y.~Li, E.~M.~V. Hoek,
+  \href{https://doi.org/10.1021/acs.est.5c02618}{Role of transmembrane pressure
+  and water flux in reverse osmosis composite membrane compaction and
+  performance}, Environmental Science \& Technology 59~(17) (2025) 8856--8866.
+\newblock \href
+  {http://arxiv.org/abs/https://pubs.acs.org/esthag/article-pdf/59/17/8856/40979623/es5c02618.pdf}
+  {\path{arXiv:https://pubs.acs.org/esthag/article-pdf/59/17/8856/40979623/es5c02618.pdf}},
+  \href {https://doi.org/10.1021/acs.est.5c02618}
+  {\path{doi:10.1021/acs.est.5c02618}}.
+\newline\urlprefix\url{https://doi.org/10.1021/acs.est.5c02618}
+
+\bibitem{SW30-4040}
+DuPont, Filmtec™ sw30-4040 element product information sheet, Datasheet (Oct.
+  2024).
+
+\bibitem{Baker2012}
+R.~W. Baker, Membrane Technology and Applications, John Wiley \& Sons, Ltd,
+  2012.
+\newblock \href {https://doi.org/https://doi.org/10.1002/9781118359686}
+  {\path{doi:https://doi.org/10.1002/9781118359686}}.
+
+\bibitem{Koutsou2009}
+C.~Koutsou, S.~Yiantsios, A.~Karabelas,
+  \href{https://www.sciencedirect.com/science/article/pii/S0376738808008946}{A
+  numerical and experimental study of mass transfer in spacer-filled channels:
+  Effects of spacer geometrical characteristics and schmidt number}, Journal of
+  Membrane Science 326~(1) (2009) 234--251.
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.memsci.2008.10.007}
+  {\path{doi:https://doi.org/10.1016/j.memsci.2008.10.007}}.
+\newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0376738808008946}
+
+\end{thebibliography}

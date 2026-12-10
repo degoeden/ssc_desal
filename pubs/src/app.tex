@@ -1,0 +1,46 @@
+\appendix
+\newpage
+
+\section{Sea States} \label{app:seastates}
+
+This appendix contains a table and a figure of the sea states used in the sensitivity analysis determined through the K-means clustering process. 
+
+\begin{table}[h]
+    \centering
+\caption{Sea states used in sensitivity analysis. The locations column shows how many of the 5 locations the sea state cluster center represents.}
+\small
+    \label{tab:sea_state_clusters}
+    \begin{tabular}{ccc}
+    \hline
+    \textbf{Peak Period [s]} & \textbf{Significant Wave Height [m]} & \textbf{Locations} \\
+    \hline
+    13.23112333956173  & 1.7707093836756636 & 2 \\
+    10.234793700202095 & 1.4757467428690545 & 2 \\
+    22.584459732902232 & 1.1146362808579522 & 2 \\
+    13.81664042372318  & 0.8000118789813867 & 2 \\
+    10.638863524791551 & 4.635898379970542  & 1 \\
+    16.56912770411745  & 2.574394045126751  & 1 \\
+    9.191129829212345  & 2.5349366630610004 & 4 \\
+    9.976561213254367  & 1.001865613432608  & 5 \\
+    5.855232218554694  & 1.0779023831039394 & 4 \\
+    13.593014631352435 & 1.1922186822432743 & 4 \\
+    12.833294612926467 & 2.063874210861717  & 3 \\
+    9.84231198249586   & 1.681761551332142  & 1 \\
+    10.284139549631792 & 3.315881129382017  & 2 \\
+    13.011144410022865 & 2.732203169230346  & 3 \\
+    12.274136752136759 & 6.713700854700875  & 1 \\
+    7.900205063645171  & 1.91849027165957   & 5 \\
+    17.167737568529763 & 0.9823690678767296 & 1 \\
+    7.344880379199283  & 1.3107230273390404 & 5 \\
+    8.939529998687709  & 3.193034002888281  & 1 \\
+    15.374832971800414 & 3.8642559652928448 & 1 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{../figs/all_buoys_clusterclusters.pdf}
+    \captionof{figure}{Sea states used in sensitivity analysis. Each "X" represents a final cluster center, the points represent the clusters from each buoy, and the color of the points represents the buoy location.}
+    \label{fig:sea_states}
+\end{figure}
