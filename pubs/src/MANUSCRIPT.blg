@@ -9,45 +9,46 @@ Warning--empty pages in Bacelli2009
 Warning--empty pages in Kurby2025
 Warning--empty year in wave
 Warning--empty year in wecsim
-You've used 27 entries,
+Warning--empty year in simscape
+You've used 31 entries,
             2952 wiz_defined-function locations,
-            862 strings with 11664 characters,
-and the built_in function-call counts, 8175 in all, are:
-= -- 716
-> -- 383
-< -- 2
-+ -- 145
-- -- 118
-* -- 645
-:= -- 1187
-add.period$ -- 44
-call.type$ -- 27
-change.case$ -- 28
-chr.to.int$ -- 6
-cite$ -- 31
-duplicate$ -- 224
-empty$ -- 888
-format.name$ -- 135
-if$ -- 2081
+            888 strings with 12388 characters,
+and the built_in function-call counts, 9403 in all, are:
+= -- 826
+> -- 431
+< -- 4
++ -- 163
+- -- 132
+* -- 739
+:= -- 1352
+add.period$ -- 51
+call.type$ -- 31
+change.case$ -- 33
+chr.to.int$ -- 12
+cite$ -- 36
+duplicate$ -- 261
+empty$ -- 1025
+format.name$ -- 152
+if$ -- 2398
 int.to.chr$ -- 0
-int.to.str$ -- 27
-missing$ -- 21
-newline$ -- 113
-num.names$ -- 26
-pop$ -- 175
+int.to.str$ -- 31
+missing$ -- 25
+newline$ -- 129
+num.names$ -- 30
+pop$ -- 205
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 516
+skip$ -- 596
 stack$ -- 0
-substring$ -- 233
-swap$ -- 67
+substring$ -- 274
+swap$ -- 79
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
-warning$ -- 4
-while$ -- 42
-width$ -- 29
-write$ -- 261
-(There were 5 warnings)
+warning$ -- 5
+while$ -- 50
+width$ -- 33
+write$ -- 299
+(There were 6 warnings)

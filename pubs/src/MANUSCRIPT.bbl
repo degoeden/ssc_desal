@@ -149,6 +149,11 @@ R.~Suchithra, T.~K. Das, K.~Rajagopalan, A.~Chaudhuri, N.~Ulm, M.~Prabu,
   converter simulator)}.
 \newline\urlprefix\url{https://wec-sim.github.io/WEC-Sim/master/index.html}
 
+\bibitem{simscape}
+MathWorks, \href{https://www.mathworks.com/products/simscape.html}{Simscape},
+  Website.
+\newline\urlprefix\url{https://www.mathworks.com/products/simscape.html}
+
 \bibitem{separationprocesses}
 J.~D. Seader, E.~J. Henley, D.~K. Roper, SEPARATION PROCESS PRINCIPLES:
   Chemical and Biochemical Operations, 3rd Edition, Wiley, 2011.
@@ -185,5 +190,25 @@ C.~Koutsou, S.~Yiantsios, A.~Karabelas,
 \newblock \href {https://doi.org/https://doi.org/10.1016/j.memsci.2008.10.007}
   {\path{doi:https://doi.org/10.1016/j.memsci.2008.10.007}}.
 \newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0376738808008946}
+
+\bibitem{falnes2020}
+J.~Falnes, A.~Kurniawan, Ocean Waves and Oscillating Systems: Linear
+  Interactions Including Wave-Energy Extraction, 2nd Edition, Cambridge
+  University Press, 2020.
+\newblock \href {https://doi.org/10.1017/9781108674812}
+  {\path{doi:10.1017/9781108674812}}.
+
+\bibitem{Mi2023}
+J.~Mi, X.~Wu, J.~Capper, X.~Li, A.~Shalaby, R.~Wang, S.~Lin, M.~Hajj, L.~Zuo,
+  Experimental investigation of a reverse osmosis desalination system directly
+  powered by wave energy, Applied Energy 343 (2023) 121194.
+\newblock \href {https://doi.org/10.1016/j.apenergy.2023.121194}
+  {\path{doi:10.1016/j.apenergy.2023.121194}}.
+
+\bibitem{Folley2009}
+M.~Folley, T.~Whittaker, The cost of water from an autonomous wave-powered
+  desalination plant, Renewable Energy 34~(1) (2009) 75--81.
+\newblock \href {https://doi.org/10.1016/j.renene.2008.03.009}
+  {\path{doi:10.1016/j.renene.2008.03.009}}.
 
 \end{thebibliography}

@@ -18,7 +18,7 @@ Consequentially, the SWRO models used in existing wave-driven desalination studi
 This paper addresses this gap, presenting an open source toolbox capable of modeling dynamic desalination systems. The toolbox exists as a Simscape library with a custom fluid domain, facilitating easy integration with WEC-Sim \cite{wecsim}. Section \ref{sec:tool} describes the tool and provides an overview of some relevant features to wave-driven desalination, diving into the governing equations and best practices. It also includes a subsection on model validation. Sections \ref{sec:ptos}, \ref{sec:results}, and \ref{sec:discussion} then demonstrate the engineering value this toolbox brings to wave-driven desalination system design through a comparison of PTO architectures using the toolbox, with Section \ref{sec:ptos} describing PTO architectures and the system modeling aside from the toolbox, Section \ref{sec:results} showcasing some simulation results, and Section \ref{sec:discussion} discussing the implications behind the results and how the toolbox was essential in properly evaluating these systems. Lastly, Section \ref{sec:conclusion} highlights some current limitations of the toolbox, limitations on the case study presented in the  paper, and some other advanced features of the toolbox not applicable to this paper's case study.
 
 \section{Simscape Toolbox Overview} \label{sec:tool}
-The toolbox takes the form of a Simscape library with component blocks and custom fluid domain. Simscape is MathWorks' modeling and simulation product that enables rapid creation of models of physical systems within the Simulink environment. Simscape models are created by linking components through physical connections, making it intuitive to use. In addition to its intuitive nature, Simscape also benefits from existing in the Simulink environment, making it easy for engineers to integrate with tools they are already using. In wave-energy this is particularly beneficial as WEC-Sim \cite{wecsim}, a widely used tool for modeling WEC dynamics, exists in Simulink making it easy to integrate Simscape PTO models with WEC-Sim WEC models. 
+The toolbox takes the form of a Simscape library with component blocks and a custom fluid domain. Simscape is MathWorks' modeling and simulation product that enables rapid creation of models of physical systems within the Simulink environment \cite{simscape}. Simscape models are created by linking components through physical connections, making it intuitive to use. In addition to its intuitive nature, Simscape also benefits from existing in the Simulink environment, making it easy for engineers to integrate with tools they are already using. In wave-energy this is particularly beneficial as WEC-Sim \cite{wecsim}, a widely used tool for modeling WEC dynamics, exists in Simulink making it easy to integrate Simscape PTO models with WEC-Sim WEC models. 
 
 \subsection{Custom Domain}
 The custom domain in the toolbox is built off the Simscape fluids thermal liquid domain, but adds an additional state variable $c_x$ [kg/m$^3$], which tracks the concentration of solute $x$. As a state variable, the mass flow of solute $x$ is conserved across nodes. Adding this state enables modeling physical solution separation processes, like SWRO, by having components with different resistances to the solute and solvent. An important characteristic of solutions to capture in membrane separation processes like SWRO is osmotic pressure, $\pi$. Because different fluids often leverage different equations to approximate osmotic pressure, the toolbox includes an osmotic pressure function that can easily be adjusted to a preferred osmotic pressure formulation, or you can use the default Van't Hoff formulation \cite{separationprocesses}. In the case study presented in this paper, we leverage the following formulation for seawater:
@@ -30,8 +30,7 @@ The custom domain in the toolbox is built off the Simscape fluids thermal liquid
 
 In addition to pressure-driven convective transport, the domain captures diffusive transport of solute across port connections. The solute mass flux through a port blends diffusion and advection continuously, remaining well-posed across the full range of flow conditions including zero flow. The governing equation is:
 \begin{equation}
-    \dot{M}_x \rho = \frac{\dot{M}_x^* + \dot{M}}{2} \, c_\text{in} 
-    - \frac{\dot{M}_x^* - \dot{M}}{2} \, c_\text{out}
+    \dot{M}_x \rho = \frac{\dot{M}_x^* + \dot{M}}{2} \, c_\text{in} - \frac{\dot{M}_x^* - \dot{M}}{2} \, c_\text{out}
     \label{eq:port}
 \end{equation}
 \begin{equation}
@@ -75,7 +74,7 @@ SWRO membranes like the FilmTec$^{\text{TM}}$ SW30-4040 \cite{SW30-4040}, are sp
 
 An important dynamic in SWRO is polarization. Polarization occurs in SWRO because as water is pushed through the membrane, much of the salt carried by the water on the feed side is deposited near the membrane surface. It takes time for this salt to diffuse back into the bulk, so the effective concentration seen by the membrane is significantly higher than the bulk concentration in the feed. One approach to capturing this effect is to place a small supplementary volume between the bulk pipe element and the membrane, allowing the elevated near-wall concentration to emerge from the port diffusion dynamics. The challenge with this approach is it is hard to assign good values for the port length and volume of this supplementary volume. An alternative approach is to apply a concentration polarization factor, CPF, to the feed side concentration \cite{Baker2012}:
 \begin{equation}
-    \text{CPF} = exp\left( \frac{\dot m_w}{A_m\rho_wk} \right)
+    \text{CPF} = \text{exp}\left( \frac{\dot m_w}{A_m\rho_wk} \right)
     \label{eq:cpf}
 \end{equation}
 \noindent where $k$ [m/s] is the mass transfer coefficient described by:
@@ -95,44 +94,114 @@ An important dynamic in SWRO is polarization. Polarization occurs in SWRO becaus
 \noindent where $v_\text{feed}$ is the mean flow velocity in the feed channel and $\nu$ is the kinematic viscosity of the feed solution.
 
 \subsection{Validation}
-To validate the membrane model, we replicate the experimental results produced by Sitterley et al. (2025) \cite{Kurby2025}, leveraging the net driving pressure dependent permeability and transport parameters for the SW30-4040 membrane reported in their study. Table \ref{tab:validation} displays the experimental results next to the toolbox results, matching the experiment, all simulations utilize a feedwater salt concentration of 36 g/L.
+To validate the membrane model, we replicate the experimental results produced by Sitterley et al. (2025) \cite{Kurby2025}, leveraging the net driving pressure dependent permeability and transport parameters for the SW30-4040 membrane reported in their study. Table \ref{tab:validation} displays the experimental results next to the toolbox results, matching the experiment, all simulations utilize a feedwater salt concentration of 37.8 g/L.
 \begin{table}
     \centering
-    \caption{}
+    \caption{Results from Sitterley et al. (2025) experiments \cite{Kurby2025} and simulations leveraging the toolbox discussed in this study.}
     \small
     \label{tab:validation}
-    \begin{tabular}{cccccc}
+    \begin{tabular}{cccc}
     \hline
     \thead{Experiment \cite{Kurby2025}\\or Simulation} &
     \thead{Feed Pressure\\{[psi]}} & 
     \thead{Flux [LMH]} & 
-    %\thead{Experimental\\Recovery Ratio [-]\cite{Kurby2025}} & 
-    \thead{Recovery\\Ratio [-]} & 
     \thead{Permeate Salt\\Concentration [mg/L]}\\
     \hline
-    Experiment & 500 & 4.7 ± 0.5 & 3.0 ± 0.4 & 770 \\
-    Simulation & 500 & 5.4 &  & \\
-    Experiment & 700 &  ±  &  ±  &  \\
-    Simulation & 700 &  &  & \\
-    Experiment & 900 &  ±  &  ±  &  \\
-    Simulation & 900 &  &  & \\
+    Experiment & 500 & 4.7 ± 0.5 & 770\\
+    Simulation & 500 & 5.1 & 714\\
+    Experiment & 700 & 18.9 ± 0.5 & 260\\
+    Simulation & 700 & 18.8 & 259\\
+    Experiment & 900 & 32.9 ± 0.5 & 180\\
+    Simulation & 900 & 34.5 & 164\\
     \hline
     \end{tabular}
 \end{table}
 
-
 \section{System Modeling} \label{sec:ptos}
-quick refresher on WEC-PTO coupling
+% need to re-introduce coupling, need to discuss case study scope????
 
 \subsection{Hydrodynamics}
-Talk about WEC-Sim and irregular waves
+The equation of motion for an oscillating WEC is defined by Falnes and Kurniawan (2020) as~\cite{falnes2020}:
+\begin{equation}
+    \label{eq:wec}
+    I\ddot{\xi} = f_e - f_r - f_b - f_v - f_f - f_u  
+\end{equation}
+\noindent where $I$ [m or kg-m$^2$] is the inertia of the WEC, $\xi$ [m or rad] is the body motion, $f_e$ [N or Nm] is the excitation force/moment due to incident waves, $f_r$ [N or Nm] is the radiation force/moment due to the WEC’s oscillations, $f_b$ [N or Nm] is the hydrostatic force/moment accounting for weight and buoyancy, $f_v$ [N or Nm] is the drag force/moment arising from nonlinear viscous effects, $f_f$ [N or Nm] captures the friction forces/moments, and $f_u$ [N or Nm] is the PTO force/moment. Linear potential flow (linear, irrotational, and inviscid) is assumed in this study, and therefore drag ($f_v$) and friction effects ($f_f$) are omitted from the WEC equation of motion. This simplification is common in WEC modeling, despite known limitations when modeling large-amplitude motions.
 
-\subsection{Power Take-Off Models}
-Discuss the what, why, and how for each PTO.
-Basic, basic with high resistance, BRO, ERU.
-Centered around what to do with energy contained in Brine: basic = nothing, high resistance = reduce, BRO = recycle, ERU = use to pressurize more feed
+The hydrostatic force/moment is defined as:
+\begin{equation}
+    \label{eq:hydrostatic}
+    f_{b} = K_{hs} \xi,
+\end{equation}
+\noindent where $K_{hs}$ [N/m or Nm/rad] is the hydrostatic stiffness matrix. The radiation force/moment is defined by the Cummins equation \cite{wecsim}, which accounts for fluid memory effects:
+\begin{equation}
+    \label{eq:radiation}
+    f_r(t) = -A_\infty \ddot{\xi}(t) - \int_0^t \left[ \frac{2}{\pi}\int_0^\infty B(\omega)cos(\omega t -\omega\tau)d\omega \right] \dot{\xi}(\tau)d\tau,
+\end{equation}
+where $A_\infty$ [kg or kg-m$^2$] is the infinite frequency added mass matrix, and $B(\omega)$ [N-s/m or Nm-s/rad] is the frequency ($\omega$ [rad/s]) dependent radiation damping matrix. The excitation force/moment is defined as:
+\begin{equation}
+    f_e = A_{wave}F_e(\omega)\exp\left({i\omega t}\right),
+\end{equation}
+\noindent where $A_{wave}$ [m] is the wave amplitude and $F_e(\omega)$ [N/m or Nm/m] is the excitation force/moment amplitude operator.
+
+The sea state determines the wave amplitude. In this study, we use Pierson-Moskowitz wave spectra, which are described by the following equation:
+\begin{equation}
+S(\omega) = \frac{10\pi^5H_s^2}{T_p^4\omega^5}\exp\left(-\frac{20\pi^4}{T_p^4\omega^4}\right),
+\end{equation}
+where $S(\omega)$ [m$^2$-s] is the wave spectral density as a function of frequency, $\omega$ [rad/s]~\cite{falnes2020}. Two parameters define the sea state: a significant wave height ($H_s$) and peak period ($T_p$). The significant wave height is the average wave height ($2A_{wave}$) of the top one-third of the waves in the sea state, and the peak period is the period associated with the maximum spectral energy density.
+
+%need to connect to WEC-Sim and the OSWEC hydro parameters
+
+\subsection{Power Take-Off Models} 
+There are two coupled subsystems in the PTO, rigid body dynamics and hydraulics. The rigid body dynamics connects the motion of the WEC to the motion of the piston, coupling the WEC equation, equation \ref{eq:wec}, to the hydraulic PTO. Providing the WEC equation, equation \ref{eq:wec}, with the final term, $f_u$. The rigid body dynamics are simulated using Simscape multi-body and model the crank-rocker style dynamics present in the high-level schematic shown in Figure \ref{fig:wdds}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{../figs/wdds.pdf}
+    \captionof{figure}{Simple wave-driven desalination system concept sketch.}
+    \label{fig:wdds}
+\end{figure}
+
+The hydraulics subsystem models the hydraulic circuit and SWRO membranes, relating piston motion to the force on the piston, as well as determining permeate and brine production. In this case study, we investigate a few different hydraulic circuit designs. The first is a basic system that simply dissipates the energy in the brine flow via a throttle valve, shown in Figure \ref{fig:basicPTO}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{../figs/basiccircuit.pdf}
+    \captionof{figure}{Basic wave-driven desalination hydraulic circuit.}
+    \label{fig:basicPTO}
+\end{figure}
+
+This system is very similar to the hydraulic circuit used in the experimental work of Mi et al. (2023) \cite{Mi2023} and the optimization study by DeGoede and Haji (2026) \cite{RE2026}. % need to go component by component
+
+The Simscape model in this study builds off the Simscape model used by DeGoede and Haji (2026), but uses the new fluid domain discussed in Section \ref{sec:tool} instead of the isothermal liquid domain, the membrane model discussed in Section \ref{sec:tool} instead of the fixed osmotic pressure difference style, and check valves instead of controlled valves to properly control the flow of seawater in and out of the WEC driven piston.
+
+An energy analysis of this system would show that a large amount of the harnessed wave energy is dissipated in the brine throttle valve. A naive approach to increasing the efficiency would be to increase the flow restriction in the brine throttle valve, reducing the brine flow rate, forcing more of the water reaching the membrane out as permeate instead. In reality, there are more complexities in the system that prevent this strategy from working well, and this will be shown in Section \ref{sec:results}.
+
+An alternative approach is to use a batch reverse osmosis (BRO) process, similar to what Brodersen et al. (2022) use \cite{Brodersen2022}. This approach mixes a fraction of the brine back into the feed, keeping much of the energy contained in the brine in the system. The hydraulic circuit schematic for this is shown in Figure \ref{fig:broPTO}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{../figs/brocircuit.pdf}
+    \captionof{figure}{Wave-driven BRO desalination hydraulic circuit. When the controlled valves marked with an "A" are open, the controlled valves marked with a "B" are closed, and vice versa.}
+    \label{fig:broPTO}
+\end{figure}
+
+To model this approach, controlled valves are used to direct the WEC pumped water into one side of the piston tank, while the other side is connected to the BRO system. When the piston gets close to one end of the tank, the controlled valves switch settings, so that the tank that is nearly empty is refilled by the WEC driven piston, and the full side is connected to the BRO system. 
+
+The final approach included in this case study is using an energy recovery unit (ERU), similar to what is modeled by Folley and Whittaker (2009) \cite{Folley2009} and Yu and Jenne (2018) \cite{Yu2018}. This approach uses the excess energy in the brine to pressurize more feedwater via an ERU, as shown in Figure \ref{fig:eruPTO}. Although this approach is less efficient than the BRO approach in recycling the brine energy, it does a much better job flushing salt out of the system, resulting in lower osmotic pressure differences.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{../figs/erucircuit.pdf}
+    \captionof{figure}{Wave-driven desalination hydraulic circuit with ERU.}
+    \label{fig:eruPTO}
+\end{figure}
+
+The model for the ERU in this approach is similar to Yu and Jenne's (2018) model \cite{Yu2018}, with a fixed displacement brine stream motor connected to a fixed displacement feed stream pump.
 
 \section{Results} \label{sec:results}
+
+
 time series results (mostly just to "show off")
 bubble plots
 bubble plots - not using domain functionality (they look different, this is good)
