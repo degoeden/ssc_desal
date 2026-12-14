@@ -32,6 +32,14 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
 %   FailedHs/FailedTp  Hs/Tp of seastates with too little energy transfer
 %                   to drive desalination; drawn as grey 'x'        (default: none)
 %   ShowLegend      Draw the production (bubble size) legend        (default: true)
+%   ShowColorbar    Draw this axes' own colourbar                   (default: true)
+%   ShowAxisLabels  Draw this axes' x/y labels                      (default: true)
+%   ShowXTickLabels / ShowYTickLabels  Tick numbers on each axis    (default: true)
+%   XLim / YLim     Fixed axis limits (shared across panels)        (default: padded data range)
+%
+%   Title is drawn above the axes only when non-empty. For multi-panel
+%   figures turn off the per-axes colourbar/labels/legend and draw shared
+%   ones instead (see run_desal_plot.m and draw_production_legend.m).
 %
 %   Output
 %   ------
@@ -57,12 +65,17 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     addParameter(p, 'CLim',            [],        @(x) isempty(x) || (isnumeric(x) && numel(x)==2 && x(2) > x(1)));
     addParameter(p, 'ProductionLabel', 'm^3/day', @(x) ischar(x) || isstring(x));
     addParameter(p, 'RRLabel',         'RR+ (-)', @(x) ischar(x) || isstring(x));
-    addParameter(p, 'Title',           'Wave-driven desalination — performance across seastates', ...
-                                                  @(x) ischar(x) || isstring(x));
+    addParameter(p, 'Title',           '',        @(x) ischar(x) || isstring(x));
     addParameter(p, 'Ax',             [],         @(x) isempty(x) || isa(x,'matlab.graphics.axis.Axes'));
     addParameter(p, 'FailedHs',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
     addParameter(p, 'FailedTp',       [],         @(x) isempty(x) || (isnumeric(x) && isvector(x)));
     addParameter(p, 'ShowLegend',     true,       @(x) islogical(x) || isnumeric(x));
+    addParameter(p, 'ShowColorbar',   true,       @(x) islogical(x) || isnumeric(x));
+    addParameter(p, 'ShowAxisLabels', true,       @(x) islogical(x) || isnumeric(x));
+    addParameter(p, 'ShowXTickLabels',true,       @(x) islogical(x) || isnumeric(x));
+    addParameter(p, 'ShowYTickLabels',true,       @(x) islogical(x) || isnumeric(x));
+    addParameter(p, 'XLim',           [],         @(x) isempty(x) || (isnumeric(x) && numel(x)==2));
+    addParameter(p, 'YLim',           [],         @(x) isempty(x) || (isnumeric(x) && numel(x)==2));
     parse(p, Hs, Tp, production, rr_plus, varargin{:});
     opt = p.Results;
 
@@ -116,7 +129,7 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
         ax  = axes(fig);
     else
         ax  = opt.Ax;
-        fig = ax.Parent;
+        fig = ancestor(ax, 'figure');   % Parent may be a tiledlayout
     end
 
     % --- scatter plot ---
@@ -141,10 +154,12 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
         if c_hi > c_lo, clim(ax, [c_lo, c_hi]); end
     end
 
-    cb = colorbar(ax);
-    cb.Label.String   = opt.RRLabel;
-    cb.Label.FontSize = 10;
-    cb.FontSize       = 9;
+    if opt.ShowColorbar
+        cb = colorbar(ax);
+        cb.Label.String   = opt.RRLabel;
+        cb.Label.FontSize = 10;
+        cb.FontSize       = 9;
+    end
 
     % --- seastate labels inside bubbles ---
     %if ~isempty(opt.Labels)
@@ -159,9 +174,13 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     %end
 
     % --- labels and formatting ---
-    xlabel(ax, 'Peak wave period  \itT_p\rm  (s)',          'FontSize', 10);
-    ylabel(ax, 'Significant wave height  \itH_s\rm  (m)',   'FontSize', 10);
-    %title(ax,  opt.Title, 'FontSize', 11);
+    if opt.ShowAxisLabels
+        xlabel(ax, 'Peak wave period  \itT_p\rm  (s)',          'FontSize', 10);
+        ylabel(ax, 'Significant wave height  \itH_s\rm  (m)',   'FontSize', 10);
+    end
+    if strlength(string(opt.Title)) > 0
+        title(ax, opt.Title, 'FontSize', 11, 'FontWeight', 'normal');
+    end
     grid(ax, 'on');
     ax.GridLineStyle    = '--';
     ax.GridAlpha        = 0.4;
@@ -175,8 +194,18 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     Hs_all = [Hs; Hs_fail];
     x_pad = (max(Tp_all) - min(Tp_all)) * 0.08;
     y_pad = (max(Hs_all) - min(Hs_all)) * 0.12;
-    xlim(ax, [min(Tp_all) - x_pad,       max(Tp_all) + x_pad]);
-    ylim(ax, [max(0, min(Hs_all)-y_pad),  max(Hs_all) + y_pad]);
+    if isempty(opt.XLim)
+        xlim(ax, [min(Tp_all) - x_pad,       max(Tp_all) + x_pad]);
+    else
+        xlim(ax, opt.XLim);
+    end
+    if isempty(opt.YLim)
+        ylim(ax, [max(0, min(Hs_all)-y_pad),  max(Hs_all) + y_pad]);
+    else
+        ylim(ax, opt.YLim);
+    end
+    if ~opt.ShowXTickLabels, ax.XTickLabel = {}; end
+    if ~opt.ShowYTickLabels, ax.YTickLabel = {}; end
 
     % --- manual bubble size legend ---
     if ~opt.ShowLegend
@@ -188,79 +217,7 @@ function fig = plot_desal_seastates(Hs, Tp, production, rr_plus, varargin)
     if isempty(opt.ProductionMax)
         ref_prods = [min(production); median(production); max(production)];
     else
-        ref_prods = prod_max .* [0.25; 0.5; 1];
+        ref_prods = [];
     end
-    % legend circle diameter scales with sqrt(production), like bubble area
-    ref_scale = sqrt(ref_prods ./ prod_max);
-
-    % Legend is laid out in points so circle sizes match the scatter bubbles
-    % exactly (scatter SizeData is area in pt^2 -> diameter = sqrt(area)).
-    % Every symbol is centred on one column, and every label is centred on
-    % its symbol's row. Anchored to the axes' upper-right corner, after
-    % labels/title/colorbar have resized the axes.
-    drawnow;
-    old_units = ax.Units;
-    ax.Units  = 'points';
-    ax_pos    = ax.Position;         % [left bottom width height] in pt
-    ax.Units  = old_units;
-
-    ref_d     = ref_scale .* sqrt(opt.MaxBubbleArea);   % circle diameters (pt)
-    x_size    = 9;                                      % matches 'x' MarkerSize
-    pad       = 6;     % inner padding of the box (pt)
-    gap       = 3;     % vertical space between rows (pt)
-    title_h   = 12;    % height of the 'Production' title row (pt)
-    text_w    = 70;    % label column width (pt)
-    text_gap  = 6;     % symbol column -> label column (pt)
-    font_sz   = 8;
-
-    sym_w     = max([ref_d; x_size]);                   % symbol column width
-    row_hs    = max(ref_d, 12);                         % one row per circle
-    labels_txt = arrayfun(@(v) sprintf('%.0f m^3/day', v), ref_prods, ...
-                          'UniformOutput', false);
-    if has_failed
-        row_hs     = [row_hs; 12];
-        labels_txt = [labels_txt; {'Not recommended'}];
-    end
-    n_rows = numel(row_hs);
-
-    box_w = pad + sym_w + text_gap + text_w + pad;
-    box_h = pad + title_h + sum(row_hs) + gap*(n_rows-1) + pad;
-    box_x = ax_pos(1) + ax_pos(3) - box_w - 4;         % 4 pt in from axes edge
-    box_y = ax_pos(2) + ax_pos(4) - box_h - 4;
-
-    annotation(fig, 'rectangle', 'Units', 'points', 'Position', [box_x, box_y, box_w, box_h], ...
-        'FaceColor', 'w', 'EdgeColor', [0.8 0.8 0.8], 'LineWidth', 0.5);
-
-    % title
-    annotation(fig, 'textbox', 'Units', 'points', 'Position', ...
-        [box_x + pad, box_y + box_h - pad - title_h, box_w - 2*pad, title_h], ...
-        'String', 'Production', 'FontSize', font_sz, 'FontWeight', 'bold', ...
-        'Margin', 0, 'VerticalAlignment', 'middle', 'EdgeColor', 'none');
-
-    sym_cx = box_x + pad + sym_w/2;                     % shared symbol centre x
-    txt_x  = box_x + pad + sym_w + text_gap;
-    row_top = box_y + box_h - pad - title_h;
-    for k = 1:n_rows
-        cy = row_top - row_hs(k)/2;                     % row centre y
-
-        if k <= numel(ref_d)
-            d = ref_d(k);
-            annotation(fig, 'ellipse', 'Units', 'points', 'Position', [sym_cx - d/2, cy - d/2, d, d], ...
-                'FaceColor', [0.6 0.6 0.6], 'EdgeColor', 'w', 'LineWidth', 0.8);
-        else
-            % draw the 'x' as two lines so it is exactly centred
-            h = x_size/2 * 0.75;
-            annotation(fig, 'line', 'Units', 'points', 'Position', [sym_cx - h, cy - h, 2*h,  2*h], ...
-                'Color', fail_color, 'LineWidth', 1.6);
-            annotation(fig, 'line', 'Units', 'points', 'Position', [sym_cx - h, cy + h, 2*h, -2*h], ...
-                'Color', fail_color, 'LineWidth', 1.6);
-        end
-
-        annotation(fig, 'textbox', 'Units', 'points', ...
-            'Position', [txt_x, cy - row_hs(k)/2, text_w, row_hs(k)], ...
-            'String', labels_txt{k}, 'FontSize', font_sz, ...
-            'Margin', 0, 'VerticalAlignment', 'middle', 'EdgeColor', 'none');
-
-        row_top = row_top - row_hs(k) - gap;
-    end
+    draw_production_legend(ax, prod_max, opt.MaxBubbleArea, has_failed, ref_prods);
 end
