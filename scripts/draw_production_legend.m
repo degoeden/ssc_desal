@@ -1,14 +1,16 @@
-function draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods)
+function draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods, font_sz)
 % DRAW_PRODUCTION_LEGEND  Bubble-size legend anchored to an axes' upper-right corner.
 %
 %   draw_production_legend(ax, prod_max, max_area, show_failed)
 %   draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods)
+%   draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods, font_sz)
 %
 %   ax          Axes to anchor the legend to (may live in a tiledlayout)
 %   prod_max    Production (m^3/day) drawn at max_area
 %   max_area    Bubble area (pt^2) for prod_max (plot_desal_seastates MaxBubbleArea)
 %   show_failed Add a 'Not recommended' row with a grey x
 %   ref_prods   Production values to show (default: prod_max * [0.25 0.5 1])
+%   font_sz     Legend font size in pt (default: 8); text box sizes scale with it
 %
 %   The legend is built from figure annotations in points so circle sizes
 %   match the scatter bubbles exactly (scatter SizeData is area in pt^2 ->
@@ -18,6 +20,9 @@ function draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods)
 
     if nargin < 5 || isempty(ref_prods)
         ref_prods = prod_max .* [0.25; 0.5; 1];
+    end
+    if nargin < 6 || isempty(font_sz)
+        font_sz = 8;
     end
     ref_prods = ref_prods(:);
     fig       = ancestor(ax, 'figure');
@@ -31,17 +36,18 @@ function draw_production_legend(ax, prod_max, max_area, show_failed, ref_prods)
     x_size    = 9;     % matches 'x' MarkerSize
     pad       = 6;     % inner padding of the box (pt)
     gap       = 3;     % vertical space between rows (pt)
-    title_h   = 12;    % height of the 'Production' title row (pt)
-    text_w    = 70;    % label column width (pt)
+    fs_scale  = font_sz / 8;          % layout below was tuned for 8 pt text
+    line_h    = 12 * fs_scale;        % min height of a text row (pt)
+    title_h   = line_h;               % height of the 'Production' title row (pt)
+    text_w    = 70 * fs_scale;        % label column width (pt)
     text_gap  = 6;     % symbol column -> label column (pt)
-    font_sz   = 8;
 
     sym_w      = max([ref_d; x_size]);                  % symbol column width
-    row_hs     = max(ref_d, 12);                        % one row per circle
+    row_hs     = max(ref_d, line_h);                    % one row per circle
     labels_txt = arrayfun(@(v) sprintf('%.0f m^3/day', v), ref_prods, ...
                           'UniformOutput', false);
     if show_failed
-        row_hs     = [row_hs; 12];
+        row_hs     = [row_hs; line_h];
         labels_txt = [labels_txt; {'Not recommended'}];
     end
     n_rows = numel(row_hs);

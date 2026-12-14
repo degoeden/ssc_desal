@@ -19,9 +19,16 @@ designs = struct( ...
 membrane   = 'fixed';
 feed_x     = 36;
 
-color_by   = 'concentration';   % 'rr' | 'rr+' | 'concentration' | 'brine'
+color_by   = 'rr+';   % 'rr' | 'rr+' | 'concentration' | 'brine'
 legend_panel = 1;               % panel that carries the production legend
-out_file   = fullfile('pubs', 'figs', [color_by '.png']);
+out_file   = fullfile([color_by '.png']);
+
+% Font sizes (pt)
+fs_tick    = 14;                % tick numbers (panels + colourbar)
+fs_title   = 16;                % panel titles
+fs_label   = 18;                % shared axis labels + colourbar label
+fs_legend  = 14;                % production legend text
+cb_label_shift = 0.8;           % move colourbar label right (in colourbar widths)
 
 % Fixed scales so all panels (and figures) are directly comparable.
 % Leave [] to autoscale across the loaded designs.
@@ -82,7 +89,7 @@ n_rows = ceil(n_designs / n_cols);
 
 fig = figure('Color', 'w', 'Units', 'pixels', ...
              'Position', [100 100 560*n_cols 400*n_rows + 60]);
-tl  = tiledlayout(fig, n_rows, n_cols, 'TileSpacing', 'compact', 'Padding', 'compact');
+tl  = tiledlayout(fig, n_rows, n_cols, 'TileSpacing', 'tight', 'Padding', 'compact');
 
 ax = gobjects(1, n_designs);
 for k = 1:n_designs
@@ -94,8 +101,9 @@ for k = 1:n_designs
     panel_title = sprintf('(%c) %s', 'a' + k - 1, designs(k).name);
 
     if ~loaded(k)
-        title(ax(k), panel_title, 'FontSize', 11, 'FontWeight', 'normal');
-        text(ax(k), 0.5, 0.5, 'no data', 'Units', 'normalized', ...
+        ax(k).FontSize = fs_tick;
+        title(ax(k), panel_title, 'FontSize', fs_title, 'FontWeight', 'bold');
+        text(ax(k), 0.5, 0.5, 'no data', 'Units', 'normalized', 'FontSize', fs_tick, ...
              'HorizontalAlignment', 'center', 'Color', [0.5 0.5 0.5]);
         xlim(ax(k), x_lim);  ylim(ax(k), y_lim);
         continue
@@ -119,20 +127,37 @@ for k = 1:n_designs
           'ShowColorbar',    false, ...
           'ShowAxisLabels',  false, ...
           'ShowLegend',      false);
+
+    % override the helper's default fonts
+    ax(k).FontSize         = fs_tick;
+    ax(k).Title.FontSize   = fs_title;
+    ax(k).Title.FontWeight = 'bold';
 end
 
 % shared colourbar (all panels use the same colormap and CLim)
 cb = colorbar(ax(find(loaded, 1)));
 cb.Layout.Tile    = 'east';
 cb.Label.String   = color_label;
-cb.Label.FontSize = 11;
-cb.FontSize       = 9;
+cb.FontSize         = fs_tick;
+cb.Label.FontSize   = fs_label;
+cb.Label.FontWeight = 'bold';
+% MATLAB leaves too little room for the bigger tick numbers; nudge the label
+% out, and shrink the layout so the moved label still fits inside the figure
+% (the layout stops reserving space for a manually positioned label)
+drawnow;
+cb_px     = getpixelposition(cb, true);
+margin_px = ceil(cb_label_shift * cb_px(3) + 2*fs_label);  % shift + label height, generous (exportgraphics crops the excess)
+fig_px    = getpixelposition(fig);
+tl.Units         = 'normalized';
+tl.OuterPosition = [0 0 1 - margin_px/fig_px(3) 1];
+drawnow;
+cb.Label.Position(1) = cb.Label.Position(1) + cb_label_shift;
 
-xlabel(tl, 'Peak wave period  \itT_p\rm  (s)',        'FontSize', 11);
-ylabel(tl, 'Significant wave height  \itH_s\rm  (m)', 'FontSize', 11);
+xlabel(tl, 'Peak wave period  \itT_p\rm  (s)',        'FontSize', fs_label, 'FontWeight', 'bold');
+ylabel(tl, 'Significant wave height  \itH_s\rm  (m)', 'FontSize', fs_label, 'FontWeight', 'bold');
 
 % legend last, once the layout has stopped moving
-draw_production_legend(ax(legend_panel), prod_max, max_area, any_failed);
+draw_production_legend(ax(legend_panel), prod_max, max_area, any_failed, [], fs_legend);
 
 exportgraphics(fig, out_file, 'Resolution', 150);
 fprintf('Saved %s\n', out_file);
