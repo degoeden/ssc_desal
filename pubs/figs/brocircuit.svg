@@ -24,9 +24,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:document-units="mm"
      showgrid="false"
-     inkscape:zoom="0.74742565"
-     inkscape:cx="972.00303"
-     inkscape:cy="503.06007"
+     inkscape:zoom="0.69977474"
+     inkscape:cx="972.45579"
+     inkscape:cy="427.28035"
      inkscape:window-width="1920"
      inkscape:window-height="1011"
      inkscape:window-x="0"
@@ -762,12 +762,12 @@
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#000000;stroke:#000000;stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="M 177.36311,121.0845 V 103.4144"
+       d="m 177.36311,121.0845 0,-15.68447"
        id="path6782-2-8-2-4-8"
        sodipodi:nodetypes="cc" />
     <path
        style="fill:#000000;stroke:#000000;stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-       d="M 177.36311,98.197287 V 57.828549"
+       d="m 177.36311,95.931136 0,-38.102587"
        id="path6782-2-8-2-4-8-0"
        sodipodi:nodetypes="cc" />
     <text
@@ -948,5 +948,19 @@
          x="139.36809"
          y="182.35643"
          id="tspan7952">Pump</tspan></text>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 180.57656,95.980965 c 0,1.03332 0,9.551895 0,9.551895"
+       id="path6782-5-3" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 177.32777,105.53286 3.24879,0"
+       id="path6782-5-3-6"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 177.32777,95.980965 h 3.24879"
+       id="path6782-5-3-6-7"
+       sodipodi:nodetypes="cc" />
   </g>
 </svg>

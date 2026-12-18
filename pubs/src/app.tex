@@ -3,7 +3,7 @@
 
 \section{Sea States} \label{app:seastates}
 
-This appendix contains a table and a figure of the sea states used in the sensitivity analysis determined through the K-means clustering process. 
+This appendix contains a table of the sea states used in the sensitivity analysis determined through the K-means clustering process. 
 
 \begin{table}[h]
     \centering
@@ -38,9 +38,51 @@ This appendix contains a table and a figure of the sea states used in the sensit
     \end{tabular}
 \end{table}
 
-\begin{figure}
-    \centering
-    \includegraphics[width=\linewidth]{../figs/all_buoys_clusterclusters.pdf}
-    \captionof{figure}{Sea states used in sensitivity analysis. Each "X" represents a final cluster center, the points represent the clusters from each buoy, and the color of the points represents the buoy location.}
-    \label{fig:sea_states}
-\end{figure}
+\section{Other Toolbox Features} \label{app:otherfeatures}
+
+\textbf{Will likely remove this appendix.}
+
+This appendix describes some of the other advanced features of the toolbox that are not included in the case study presented in the manuscript.
+
+\subsection{Multiple Solutes}
+
+\subsection{Scaling/Fouling}
+For scaling rates of crystallization are typically empirical. There are two main stages: the diffusional stage is where solute is transported from the fluid and onto the crystal surface, and the deposition stage is where the solutes on the crystal surface integrate into the lattice structure. The two stages of growth are described with \cite{RICHARDSON2002}:
+
+$$\frac{dM}{dt} = k_dA(c-c_i) = k_rA(c_i-c^*)^i$$
+
+where $k_d$ and $k_r$ are the diffusion and deposition rate or reaction mass transfer coefficient constant, $A$ crystal surface area, and $c$, $c_i$, and $c^*$ are the solute concentrations in the bulk solution, at the interface and at equilibrium saturation. Because $c_i$ is a function of the mass transfer onto the crystal surface, the two equations can be linked together. If we assume the solvent does not experience any net mass transfer, $c_i$ is governed by this differential equation:
+
+$$\frac{dc_i}{dt} = \frac{dm_\text{diffusion}}{dt} - \frac{dm_\text{deposition}}{dt} = k_dA(c-c_i) - k_rA(c_i-c^*)^i$$
+
+Since $c_i$ can't easily be measured, it is common to simplify to this \cite{RICHARDSON2002}:
+
+$$\frac{dM}{dt} = K_G(c - c^*)^s$$
+
+In aqueous solutions, $s$ is often between 1 and 2 \cite{RICHARDSON2002}. $K_G$ is related to $k_d$, $k_r$, $s$, and $i$. One challenge here is the $K_G$ is scale size dependent, specifically scale area (note that the diffusion and deposition equations have $A$), so we modify the pervious equation to:
+
+$$\frac{dM}{dt} = k_GA(c - c^*)^s$$
+
+The total scale mass $M$ and total projected area $A$ are related to individual scale properties through:
+
+$$M = M_\text{ind}\, n_\text{sites}\, A_m, \qquad A = A_\text{ind}\, n_\text{sites}\, A_m$$
+
+Here $n_\text{sites}$ is the nucleation site density (sites per unit area), $A_m$ is the membrane area, and subscript $\text{ind}$ denotes individual scale quantities. This formulation assumes all nucleation sites grow simultaneously. Each scale is modeled as a hemi-ellipsoid with half-width $w$ and aspect ratio $a = h/w$, giving:
+
+$$A_\text{ind} = \pi w^2, \qquad M_\text{ind} = \tfrac{2}{3}\pi w^3 a\, \rho_\text{scale}$$
+
+This reduces the geometry to a single degree of freedom, $w$. Expressing everything in terms of areal mass $m = M/A_m$:
+
+$$\frac{dm}{dt} = k_g(c - c^*)^s\, n_\text{sites}\,\pi \left(\frac{m}{\rho_\text{scale}\, n_\text{sites}\, \tfrac{2}{3}\pi a}\right)^{2/3}$$
+
+Defining $k_\text{max} = k_g(c-c^*)^s$ and absorbing all non-$m$ terms into a constant $C_1$, this simplifies to:
+
+$$\frac{dm}{dt} = C_1\, m^{2/3}$$
+
+which has the closed-form solution:
+
+$$m(t) = \left(\frac{C_1 t + C_2}{3}\right)^3$$
+
+\subsubsection{Backwashing}
+
+\subsection{Mineral Extraction}

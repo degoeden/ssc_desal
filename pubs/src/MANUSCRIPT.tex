@@ -3,7 +3,7 @@
 \usepackage{hologo}
 \usepackage{amsmath}
 \usepackage{caption}
-\usepackage{verbatim} % for comments
+\usepackage{verbatim}
 \usepackage[table,xcdraw]{xcolor}
 \usepackage[utf8]{inputenc}
 \usepackage{hyperref}
@@ -11,9 +11,10 @@
 \usepackage[section]{placeins}
 \usepackage{orcidlink}
 \usepackage{ifthen}
-\usepackage{makecell} 
+\usepackage{makecell}
+\usepackage{lineno}
 
-\def\scrutineers{Jack and Jill }
+\def\scrutineers{LAB SCRUTINEERS }
 \newif\ifthesis
 \thesisfalse
 
@@ -23,21 +24,26 @@
 
 \input{title.tex}
 
+\begin{abstract}
+    Wave-driven desalination couples wave energy converters directly to seawater reverse osmosis membranes, enabling off-grid freshwater production, but the inherently unsteady nature of wave energy input demands dynamic modeling tools that do not yet exist. Existing models are steady-state only and are incompatible with Simscape-based WEC simulation environments. This paper introduces a Simscape toolbox, to address this modeling gap. The toolbox includes a custom Simscape Fluids domain in addition to a membrane model capable of modeling SWRO under variable feed conditions. The custom domain extends the thermal liquid domain with solute concentration as an additional conserved state, enabling physically consistent modeling of osmotic pressure, diffusion, and concentration polarization. The membrane model is capable of modeling mass transport of solute and solvent independently, as well as the concentration gradient over the length of the membrane. The tool is validated against experimental data. This paper also includes a case study comparing hydraulic circuit designs for a wave-driven desalination system in a variety of different sea states. This case study demonstrates the engineering value of the toolbox, showcasing that the common assumption of a fixed osmotic pressure difference alters relative design rankings and obscures key design trade-offs. While demonstrated here for wave-driven desalination, the toolbox is applicable to a variety of dynamic solution separation process, including pressure-driven membrane systems, ion exchange, and mineral extraction applications.
+\end{abstract}
+
 \end{frontmatter}
 
+\linenumbers
 \input{ssc_desal.tex}
 
 \section*{CRediT authorship contribution statement}
-\textbf{Nate DeGoede}: Conceptualization, Formal analysis, Investigation, Methodology, Software, Validation, Writing – original draft, Writing – review \& editing. \textbf{Erin McGarrity}: Software, Supervision. \textbf{Jocelyn Kluger}: Software, Supervision. \textbf{Maha Haji}: Funding acquisition, Project administration, Resources, Supervision, Writing – review \& editing.
+\textbf{Nate DeGoede}: Conceptualization, Formal analysis, Investigation, Methodology, Software, Validation, Writing – original draft, Writing – review \& editing. \textbf{Erin McGarrity}: Software, Supervision, Writing – review \& editing. \textbf{Jocelyn Kluger}: Software, Supervision, Writing – review \& editing. \textbf{Maha Haji}: Funding acquisition, Project administration, Resources, Supervision, Writing – review \& editing.
 
 \section*{Declaration of Competing Interest}
-The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Maha Haji reports was provided by Mathworks Inc. If there are other authors, they declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Nate DeGoede reports a relationship with Mathworks Inc that includes: employment. Erin McGarrity reports a relationship with Mathworks Inc that includes: employment. Jocelyn Kluger reports a relationship with Mathworks Inc that includes: employment. Maha Haji reports was provided by Mathworks Inc.
 
 \section*{Acknowledgements}
 The authors would like to thank MathWorks for providing funding support and technical support for this project. The authors would also like to thank \scrutineers for their valuable feedback on the manuscript.
 
-\bibliographystyle{elsarticle-num} 
-\bibliography{references}                
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
 
 \input{app.tex}
 

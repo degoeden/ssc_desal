@@ -116,6 +116,37 @@ A.~Atia, M.~Holly, B.~Knueven, C.~Wang, O.~Amusat, H.~Barber, K.~Beattie,
 \bibitem{wave}
 DuPont, Wave design software.
 
+\bibitem{GarciaRosa2016}
+P.~B. Garcia-Rosa, J.~V. Ringwood, On the sensitivity of optimal wave energy
+  device geometry to the energy maximizing control system, IEEE Transactions on
+  Sustainable Energy 7~(1) (2016) 419--426.
+\newblock \href {https://doi.org/10.1109/TSTE.2015.2423551}
+  {\path{doi:10.1109/TSTE.2015.2423551}}.
+
+\bibitem{Coe2021}
+R.~G. Coe, G.~Bacelli, D.~Forbush, A practical approach to wave energy modeling
+  and control, Renewable and Sustainable Energy Reviews 142~(represent) (2021)
+  110791.
+\newblock \href {https://doi.org/10.1016/j.rser.2021.110791}
+  {\path{doi:10.1016/j.rser.2021.110791}}.
+
+\bibitem{Coe2025}
+R.~G. Coe, G.~Bacelli, D.~Gaebele, A.~Keow, D.~Forbush,
+  \href{https://www.sciencedirect.com/science/article/pii/S0957415825001047}{Co-design
+  of a wave energy converter through bi-conjugate impedance matching},
+  Mechatronics 111 (2025) 103395.
+\newblock \href
+  {https://doi.org/https://doi.org/10.1016/j.mechatronics.2025.103395}
+  {\path{doi:https://doi.org/10.1016/j.mechatronics.2025.103395}}.
+\newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0957415825001047}
+
+\bibitem{Ladan2015}
+S.~Ladan, K.~Wu, Nonlinear modeling and harmonic recycling of millimeter-wave
+  rectifier circuit, IEEE Transactions on Microwave Theory and Techniques
+  63~(3) (2015) 937--944.
+\newblock \href {https://doi.org/10.1109/TMTT.2015.2396043}
+  {\path{doi:10.1109/TMTT.2015.2396043}}.
+
 \bibitem{RE2026}
 N.~DeGoede, M.~N. Haji, Multidisciplinary design optimization for wave-driven
   desalination systems, Renewable Energy 276 (2026).
@@ -191,12 +222,11 @@ C.~Koutsou, S.~Yiantsios, A.~Karabelas,
   {\path{doi:https://doi.org/10.1016/j.memsci.2008.10.007}}.
 \newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0376738808008946}
 
-\bibitem{falnes2020}
-J.~Falnes, A.~Kurniawan, Ocean Waves and Oscillating Systems: Linear
-  Interactions Including Wave-Energy Extraction, 2nd Edition, Cambridge
-  University Press, 2020.
-\newblock \href {https://doi.org/10.1017/9781108674812}
-  {\path{doi:10.1017/9781108674812}}.
+\bibitem{Folley2009}
+M.~Folley, T.~Whittaker, The cost of water from an autonomous wave-powered
+  desalination plant, Renewable Energy 34~(1) (2009) 75--81.
+\newblock \href {https://doi.org/10.1016/j.renene.2008.03.009}
+  {\path{doi:10.1016/j.renene.2008.03.009}}.
 
 \bibitem{Mi2023}
 J.~Mi, X.~Wu, J.~Capper, X.~Li, A.~Shalaby, R.~Wang, S.~Lin, M.~Hajj, L.~Zuo,
@@ -205,10 +235,28 @@ J.~Mi, X.~Wu, J.~Capper, X.~Li, A.~Shalaby, R.~Wang, S.~Lin, M.~Hajj, L.~Zuo,
 \newblock \href {https://doi.org/10.1016/j.apenergy.2023.121194}
   {\path{doi:10.1016/j.apenergy.2023.121194}}.
 
-\bibitem{Folley2009}
-M.~Folley, T.~Whittaker, The cost of water from an autonomous wave-powered
-  desalination plant, Renewable Energy 34~(1) (2009) 75--81.
-\newblock \href {https://doi.org/10.1016/j.renene.2008.03.009}
-  {\path{doi:10.1016/j.renene.2008.03.009}}.
+\bibitem{Arthur2007}
+D.~Arthur, S.~Vassilvitskii, k-means++: the advantages of careful seeding, in:
+  Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete
+  Algorithms, SODA '07, Society for Industrial and Applied Mathematics, USA,
+  2007, p. 1027–1035.
+
+\bibitem{ndbc}
+{U.S. National Data Buoy Center}, National data buoy center – real-time
+  oceanographic and meteorological data, \url{https://www.ndbc.noaa.gov/}
+  (1971).
+
+\bibitem{falnes2020}
+J.~Falnes, A.~Kurniawan, Ocean Waves and Oscillating Systems: Linear
+  Interactions Including Wave-Energy Extraction, 2nd Edition, Cambridge
+  University Press, 2020.
+\newblock \href {https://doi.org/10.1017/9781108674812}
+  {\path{doi:10.1017/9781108674812}}.
+
+\bibitem{RICHARDSON2002}
+J.~RICHARDSON, J.~HARKER, J.~BACKHURST, Crystallisation, Elsevier, 2002, pp.
+  827--900.
+\newblock \href {https://doi.org/10.1016/b978-0-08-049064-9.50026-6}
+  {\path{doi:10.1016/b978-0-08-049064-9.50026-6}}.
 
 \end{thebibliography}
